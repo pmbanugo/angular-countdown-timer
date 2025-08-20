@@ -1,0 +1,26 @@
+<div class="timer-container">
+  <!-- Time Display -->
+  <div class="time-display">{{ formattedTime() }}</div>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-bar" [style.width.%]="progressPercentage()"></div>
+  </div>
+
+  <!-- Control Buttons -->
+  <div class="controls">
+    <button (click)="running() ? stop() : start()" [disabled]="isCompleted()">
+      {{ buttonText() }}
+    </button>
+
+    <button (click)="reset()">Reset</button>
+  </div>
+
+  <!-- Preset Time Buttons -->
+  <div class="presets">
+    <button (click)="setTime(30)" [disabled]="running()">30s</button>
+    <button (click)="setTime(60)" [disabled]="running()">1min</button>
+    <button (click)="setTime(300)" [disabled]="running()">5min</button>
+    <button (click)="setTime(600)" [disabled]="running()">10min</button>
+  </div>
+</div>
